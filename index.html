@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>Registry · PDF to Excel</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="tabbar">
+            <div class="tab">CONVERTER</div>
+        </div>
+        <div class="header">
+            <h1>PDF Roster → To Excel Format</h1>
+            <!-- <p>Import a member registry PDF, review extracted metadata, then export a clean spreadsheet.</p> -->
+            <div class="cols-note">
+                OUTPUT &nbsp;—&nbsp; <b>No.</b> · <b>PIN</b> · <b>First Name</b> · <b>Middle Name</b> · <b>Last Name</b>
+                · <b>Suffix</b> · <b>Member Type</b> · <b>Reg. Date</b> · <b>1st Encounter</b>
+            </div>
+        </div>
+        <div class="panels">
+            <div class="card" id="previewCard">
+                <div class="card-head">
+                    <h2>01 Source PDF</h2>
+                </div>
+                <div id="dropArea" style="display:flex; align-items:center; justify-content:center; flex:1;">
+                    <div class="card-body"
+                        style="width:100%; display:flex; align-items:center; justify-content:center;">
+                        <label class="dropzone" id="dropzone" for="fileInput">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+                            </svg>
+                            <div class="main">Drop registry PDF here, or click</div>
+                            <div class="sub">.pdf only · local processing</div>
+                        </label>
+                        <input type="file" id="fileInput" accept="application/pdf">
+                    </div>
+                </div>
+                <div id="previewArea" style="display:none;">
+                    <div class="filename-row">
+                        <span class="fname" id="fileName">—</span>
+                        <button class="link-btn" id="replaceBtn">Replace</button>
+                    </div>
+                    <div class="pv-canvas-wrap"><canvas id="pdfCanvas"></canvas></div>
+                    <div class="pv-controls">
+                        <button id="prevPage">‹</button>
+                        <span id="pageInfo">Page 1 / 1</span>
+                        <button id="nextPage">›</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card" id="settingsCard">
+                <div class="card-head">
+                    <h2>02 Extracted Info</h2>
+                </div>
+                <div class="card-body">
+                    <div class="stamp-row" id="stampRow" style="display:none;">
+                        <div class="stamp" id="stamp"><span class="dot"></span><span id="stampText">Parsed</span></div>
+                        <span class="status-text" id="statusText"></span>
+                    </div>
+                    <div id="metaBox" style="display:none;" class="settings-grid"></div>
+                    <div class="action-row">
+                        <button class="btn btn-primary" id="exportBtn" style="display:none;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+                            </svg>
+                            Export to Excel
+                        </button>
+                    </div>
+                    <div class="record-count" id="recordCount">No records loaded</div>
+                </div>
+            </div>
+        </div>
+        <div class="app-footer">
+            <span>CONVERTER &bull; ¿created by carol? &bull; 2026</span>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-box">
+            <div class="title">Processing PDF</div>
+            <div class="sub" id="loadingSub">Extracting text…</div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="percent" id="percentDisplay">0%</div>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"> </script>
+</body>
+
+</html>
